@@ -13,7 +13,7 @@ page and add a new pending publisher with the *Workflow* field set to
 To allow automatic deployment to PyPI, go to the
 [Trusted Publisher Management](https://pypi.org/manage/account/publishing/)
 page and add a new pending publisher with the *Workflow* field set to
-`pr-post-merge.yml` and the *Environment name* set to `pypi`.
+`publish-pypi.yml` and the *Environment name* set to `pypi`.
 
 To configure your GitHub repository for the included workflows, go to
 your project settings and choose Actions » General.
@@ -28,9 +28,8 @@ Then add the following actions to the *Allow specified actions and
 reusable workflows* field:
 
 ```text
-astral-sh/setup-uv@v5,
-EndBug/add-and-commit@v9,
-softprops/action-gh-release@v1,
+astral-sh/setup-uv@*,
+pypa/gh-action-pypi-publish@*,
 ```
 
 Also make sure that *Workflow permissions* is set to *Read and write
