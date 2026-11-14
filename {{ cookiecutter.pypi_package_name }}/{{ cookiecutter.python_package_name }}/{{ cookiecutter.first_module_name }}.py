@@ -13,7 +13,8 @@ logger = get_logger(__name__)
 
 
 class {{ cookiecutter.first_module_name.capitalize() }}:  # pylint: disable=too-few-public-methods
-    """
+    """The primary API for {{ cookiecutter.python_package_name }}.
+
     :param foobar:
         The Foobar to connect to.
 

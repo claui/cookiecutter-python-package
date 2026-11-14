@@ -1,5 +1,4 @@
-"""
-Usage example:
+"""Usage example:
 
 .. code:: python
 
