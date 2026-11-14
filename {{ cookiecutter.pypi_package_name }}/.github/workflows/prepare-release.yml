@@ -31,7 +31,17 @@ jobs:
       - name: Bump package version
         env:
           TARGET_VERSION: {{ '${{' }} inputs.target_version }}
-        run: uvx bump-my-version bump "${TARGET_VERSION}"
+        run: |
+          is_keyword="$(
+            uvx bump-my-version show --format=json parts \
+              | jq -r --arg requested "${TARGET_VERSION}" \
+                '.parts | has($requested)'
+          )"
+          if [ "${is_keyword}" == 'true' ]; then
+            uvx bump-my-version bump "${TARGET_VERSION}"
+          else
+            uvx bump-my-version bump --new-version="${TARGET_VERSION}"
+          fi
 
       - id: gather_new_version
         name: Gather bumped package version
