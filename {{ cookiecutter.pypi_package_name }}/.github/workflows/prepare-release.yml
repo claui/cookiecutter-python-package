@@ -9,7 +9,7 @@ on:
         required: true
 
 env:
-  CI_UV_VERSION: "0.9.18"
+  CI_UV_VERSION: "0.13.7"
 
 jobs:
   bump-version:
