@@ -109,7 +109,8 @@ doc.help = "Generate documentation"
 formatcheck.cmd = "ruff format --check"
 formatcheck.help = "Check for formatting style violations not covered by the linter"
 {% if cookiecutter.include_executable == "y" -%}
-hello.script = "{{ cookiecutter.python_package_name }}.cli:hello"
+hello.script = "{{ cookiecutter.python_package_name }}.cli:hello('world')"
+hello.env = { FOOBAR = 'baz' }
 hello.help = "Run hello"
 {% endif -%}
 html.script = "webbrowser:open('build/html/index.html')"
