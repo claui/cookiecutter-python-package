@@ -2,7 +2,10 @@
 
 from contextlib import suppress
 import importlib.metadata
-{% if cookiecutter.use_alternative_union_syntax != "y" -%}
+{% if cookiecutter.use_tomllib == "y" -%}
+import tomllib
+from typing import cast
+{% elif cookiecutter.use_alternative_union_syntax != "y" -%}
 from typing import Optional
 {% endif %}
 from .settings import PYPROJECT_TOML
@@ -22,6 +25,12 @@ def version() -> Optional[str]:
     :return:
         a version string if one is found, None otherwise.
     """
+{%- if cookiecutter.use_tomllib == "y" %}
+    with suppress(FileNotFoundError, KeyError):
+        with open(PYPROJECT_TOML, 'rb') as pyproject_toml:
+            toml = tomllib.load(pyproject_toml)
+            return cast(str, toml['project']['version'])
+{%- else %}
     with suppress(FileNotFoundError, StopIteration):
         with open(PYPROJECT_TOML, encoding='utf-8') as pyproject_toml:
             # Parse manually due to Debian 11 missing a `tomli` package
@@ -31,6 +40,7 @@ def version() -> Optional[str]:
                 if line.startswith('version ')
             )
             return next(version_lines).split('=')[1].strip('\'"\n ')
+{%- endif %}
 
     with suppress(FileNotFoundError):
         return importlib.metadata.version(

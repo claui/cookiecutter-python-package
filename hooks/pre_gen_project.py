@@ -14,6 +14,10 @@
             "y" if cookiecutter.python_version.split(".")
                 | map("int") | list >= (3, 10) | list
             else "n",
+        "use_tomllib":
+            "y" if cookiecutter.python_version.split(".")
+                | map("int") | list >= (3, 11) | list
+            else "n",
     })
 }}
 """
